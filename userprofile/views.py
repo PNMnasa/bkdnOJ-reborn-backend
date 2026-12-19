@@ -28,20 +28,20 @@ class UserProfileDetail(generics.RetrieveUpdateAPIView):
         if method == 'GET' or user.is_superuser:
             return get_object_or_404(self.get_queryset(), user__username=self.kwargs.get('username'))
         raise PermissionDenied()
-        
+
     def get(self, request, *args, **kwargs):
         return self.retrieve(request, *args, **kwargs,)
-    
+
     def put(self, *args, **kwargs):
         return self.patch(*args, **kwargs)
-    
+
     def patch(self, request, username):
         # profile = self.get_object()
 
         # if 'organization' in request.data:
         #     org_slug = request.data.get('organization')
         #     org = Organization.objects.filter(slug=org_slug)
-        #     if not org.exists(): 
+        #     if not org.exists():
         #         return Response({
         #             'message': f"Not found org(slug={org_slug})"
         #         }, status=status.HTTP_400_BAD_REQUEST)
@@ -105,7 +105,7 @@ def change_password(request):
         raise PermissionDenied()
 
     pw = request.data.get('password', None)
-    pw2 = request.data.get('password', None)
+    pw2 = request.data.get('password_confirm', None)
     if pw is None or pw2 is None:
         return Response({
             'detail': "'password' and 'password_confirm' cannot be empty."

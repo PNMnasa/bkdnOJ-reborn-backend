@@ -28,7 +28,7 @@ from .serializers import UserDetailSerializer
 
 """
     Token verify view, receives a JWT token and
-    verify if that token is valid. If token is 
+    verify if that token is valid. If token is
     valid, returns the corresponding user.
     Basically a debug view that shares the same
     functionality as WhoAmI
@@ -132,7 +132,7 @@ class UserList(generics.ListCreateAPIView):
         else:
             if not user.is_superuser:
                 raise PermissionDenied()
-        
+
         query_params = self.request.query_params
         date_before = query_params.get('date_joined_before')
         date_after = query_params.get('date_joined_after')
@@ -183,7 +183,7 @@ class ActOnUsersView(views.APIView):
         if not user.has_perm('user.edit_all_users'):
             qs = qs.filter(is_superuser=False)
         return qs
-    
+
     def post(self, request):
         qs = self.get_queryset()
         action = request.data.get('action')
@@ -191,7 +191,7 @@ class ActOnUsersView(views.APIView):
             return Response({
                 'message': f"Unrecognized action '{action}'",
             }, status=status.HTTP_400_BAD_REQUEST)
-        
+
         data = request.data.get('data', {})
         usernames = data.get('users', [])
         users = qs.filter(username__in=usernames)
@@ -235,7 +235,7 @@ file_format = {
 }
 
 """
-    Receives a CSV file (formdata, key=file) with format as 
+    Receives a CSV file (formdata, key=file) with format as
     described (call OPTIONS for more info).
     Generate a list of users based on values described.
     Only staff above can call.
@@ -351,7 +351,7 @@ def reset_password(request, username):
         raise PermissionDenied()
 
     pw = request.data.get('password', None)
-    pw2 = request.data.get('password', None)
+    pw2 = request.data.get('password_confirm', None)
     if pw is None or pw2 is None:
         return Response({
             'detail': "'password' and 'password_confirm' cannot be empty."
