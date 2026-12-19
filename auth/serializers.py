@@ -41,11 +41,11 @@ class RegisterSerializer(serializers.ModelSerializer):
         model = User
         fields = ('username', 'email', 'password', 'password_confirm', 'first_name', 'last_name')
         optional_fields = ['email', 'first_name', 'last_name']
-    
+
     def validate_username(self, username):
-        if len(username) < 4 and len(username) > 30:
+        if len(username) < 4 or len(username) > 30:
             raise ValidationError('Username must be between 4 and 30 characters long')
-        
+
         if settings.BKDNOJ_EASTER_EGG_ENABLE:
             if username == '1509':
                 raise ValidationError('Believe in yourself. No matter how long it will take.')
@@ -56,7 +56,7 @@ class RegisterSerializer(serializers.ModelSerializer):
             raise ValidationError('Username must start with a lowercase alphabet letter.')
         if not username.islower():
             raise ValidationError('Username must be in lowercase.')
-        
+
         for c in username:
             if not c in ALLOWED_CHARSET:
                 raise ValidationError('Username must only contains alphabet letters, digits, dashes (-) and underscores (_).')
@@ -96,7 +96,7 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = ['id', 'username', 'email', 'is_staff', 'is_superuser']
         lookup_field = 'username'
-        
+
 
 class UserDetailSerializer(UserSerializer):
     class Meta:
