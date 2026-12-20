@@ -273,7 +273,7 @@ class Contest(models.Model):
 
     STANDING_RELATED_FIELDS = ['frozen_time', 'format_name', 'points_precision', 'format_config', 'banned_users']
     def __init__(self, *args, **kwargs):
-        super(Contest, self).__init__(*args, **kwargs)
+        super().__init__(*args, **kwargs)
 
         ## BUG: `getattr`` cause a recursion with 'format_config' and 'banned_users', might be mutability issue
         # for field in Contest.STANDING_RELATED_FIELDS:

@@ -19,7 +19,7 @@ from rest_framework_simplejwt.serializers import (
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
-        data = super(MyTokenObtainPairSerializer, self).validate(attrs)
+        data = super().validate(attrs)
         user = {
             'username': self.user.username,
             'email': self.user.email,

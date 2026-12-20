@@ -168,7 +168,7 @@ class Problem(TimeStampedModel):
 
   # -------------- Methods
   def __init__(self, *args, **kwargs):
-    super(Problem, self).__init__(*args, **kwargs)
+    super().__init__(*args, **kwargs)
     self.__original_shortname = self.shortname
 
   def languages_list(self):

@@ -59,7 +59,7 @@ from django.utils.functional import cached_property
 class CachedPaginator(Paginator):
     """A paginator that caches the results on a page by page basis."""
     def __init__(self, object_list, per_page, orphans=0, allow_empty_first_page=True, cache_key=None, cache_timeout=300):
-        super(CachedPaginator, self).__init__(object_list, per_page, orphans, allow_empty_first_page)
+        super().__init__(object_list, per_page, orphans, allow_empty_first_page)
         self.cache_key = cache_key
         self.cache_timeout = cache_timeout
 
@@ -71,7 +71,7 @@ class CachedPaginator(Paginator):
             to override it when loading data from cache. (instead of recalculating it).
             So we make it writable via @cached_property.
         """
-        return super(CachedPaginator, self).count
+        return super().count
 
     def set_count(self, count):
         """
@@ -94,12 +94,12 @@ class CachedPaginator(Paginator):
     @cached_property
     def num_pages(self):
         """This is not writable in Django1.8. We want to make it writable"""
-        return super(CachedPaginator, self).num_pages
+        return super().num_pages
 
     @cached_property
     def page_range(self):
         """This is not writable in Django1.8. We want to make it writable"""
-        return super(CachedPaginator, self).page_range
+        return super().page_range
 
     def page(self, number):
         """
@@ -110,7 +110,7 @@ class CachedPaginator(Paginator):
         it will pull a fresh list and then cache that result + the total result count.
         """
         if self.cache_key is None:
-            return super(CachedPaginator, self).page(number)
+            return super().page(number)
 
         # In order to prevent counting the queryset
         # we only validate that the provided number is integer
@@ -126,7 +126,7 @@ class CachedPaginator(Paginator):
         page_data = cache.get(page_cache_key)
 
         if page_data is None:
-            page = super(CachedPaginator, self).page(number)
+            page = super().page(number)
             #cache not only the objects, but the total count too.
             page_data = (page.object_list, self.count)
             cache.set(page_cache_key, page_data, self.cache_timeout)

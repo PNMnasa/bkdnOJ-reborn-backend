@@ -25,7 +25,7 @@ class DefaultContestFormat(BaseContestFormat):
             raise ValidationError('default contest expects no config or empty dict as config')
 
     def __init__(self, contest, config):
-        super(DefaultContestFormat, self).__init__(contest, config)
+        super().__init__(contest, config)
 
     def update_participation(self, participation):
         cumtime = 0

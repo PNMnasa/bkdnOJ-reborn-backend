@@ -109,7 +109,7 @@ class ProblemTestProfile(TimeStampedModel):
   _signal_caught = False
 
   def __init__(self, *args, **kwargs):
-    super(ProblemTestProfile, self).__init__(*args, **kwargs)
+    super().__init__(*args, **kwargs)
     self._original_zipfile = self.zipfile
 
   def set_zipfile(self, zipf, *args, **kwargs):
@@ -198,7 +198,7 @@ class ProblemTestProfile(TimeStampedModel):
 
   def save(self, *args, **kwargs):
     self.clean()
-    obj = super(ProblemTestProfile, self).save(*args, **kwargs)
+    obj = super().save(*args, **kwargs)
     # Don't call ProblemDataCompiler.generate() it causes infinite recursion
     return obj
 
@@ -330,7 +330,7 @@ class TestCase(models.Model):
     self.order, test_case.order = test_case.order, self.order
 
   def save(self, *args, **kwargs):
-    super(TestCase, self).save(*args, **kwargs)
+    super().save(*args, **kwargs)
 
   class Meta:
     ordering = ['test_profile']

@@ -22,7 +22,7 @@ else:
 
 class ProblemDataStorage(FileSystemStorage):
   def __init__(self):
-    super(ProblemDataStorage, self).__init__(settings.BKDNOJ_PROBLEM_DATA_ROOT)
+    super().__init__(settings.BKDNOJ_PROBLEM_DATA_ROOT)
 
   def url(self, name):
     path = split_path_first(name)
@@ -34,7 +34,7 @@ class ProblemDataStorage(FileSystemStorage):
   def _save(self, name, content):
     if self.exists(name):
       self.delete(name)
-    return super(ProblemDataStorage, self)._save(name, content)
+    return super()._save(name, content)
 
   def get_available_name(self, name, max_length=None):
     return name
@@ -45,7 +45,7 @@ class ProblemDataStorage(FileSystemStorage):
 
 class ProblemDataError(Exception):
   def __init__(self, message):
-    super(ProblemDataError, self).__init__(message)
+    super().__init__(message)
     self.message = message
 
 
@@ -289,7 +289,7 @@ class ProblemDataCompiler(object):
 
 class ProblemPDFStorage(FileSystemStorage):
   def __init__(self):
-    super(ProblemPDFStorage, self).__init__(settings.BKDNOJ_PROBLEM_PDF_ROOT)
+    super().__init__(settings.BKDNOJ_PROBLEM_PDF_ROOT)
 
   def url(self, name):
     path = split_path_first(name)
@@ -300,7 +300,7 @@ class ProblemPDFStorage(FileSystemStorage):
   def _save(self, name, content):
     if self.exists(name):
       self.delete(name)
-    return super(ProblemPDFStorage, self)._save(name, content)
+    return super()._save(name, content)
 
   def get_available_name(self, name, max_length=None):
     return name
