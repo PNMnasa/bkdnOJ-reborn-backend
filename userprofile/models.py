@@ -3,27 +3,23 @@ from functools import reduce
 from queue import Queue
 
 from django.contrib.auth import get_user_model
+
 User = get_user_model()
 
 from django.conf import settings
+from django.core.cache import cache
 from django.db import models
-from django.db.models import Max, F
-from django.utils.translation import gettext_lazy as _
+from django.db.models import F, Max, Q
 from django.utils.functional import cached_property
 from django.utils.timezone import now
-from django.core.cache import cache
+from django.utils.translation import gettext_lazy as _
 from django_extensions.db.models import TimeStampedModel
-from django.db.models import Q
 
-from bkdnoj.choices import TIMEZONE, ACE_THEMES
-
+from bkdnoj.choices import ACE_THEMES, TIMEZONE
+from helpers.fileupload import DEFAULT_AVATAR_URL, path_and_rename_avatar
 from helpers.get_cached_tree import get_cached_trees
-from helpers.fileupload import \
-    path_and_rename_avatar, DEFAULT_AVATAR_URL
-
 from judger.models import Language
 from judger.utils.float_compare import float_compare_equal
-
 
 PROFILE_ORG_IDS_CACHE_TIMEOUT = 2 * 60 * 60 # 2 hours
 

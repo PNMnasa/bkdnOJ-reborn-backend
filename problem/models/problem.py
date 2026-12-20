@@ -1,34 +1,36 @@
+import errno
+import shutil
+import zipfile as zf
 from functools import lru_cache
 
-import errno
-import zipfile as zf
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.db import models
+from django.db.models import CASCADE, SET_NULL, F, Q, QuerySet
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
-import shutil
-from django.conf import settings
-from django.db import models
-from django.db.models import CASCADE, F, Q, QuerySet, SET_NULL
-from django.urls import reverse
-from django.contrib.auth import get_user_model
 User = get_user_model()
 
-from django.utils.functional import cached_property
-from django.core.validators import MinValueValidator, MaxValueValidator, \
-    FileExtensionValidator, MinLengthValidator
+import logging
 
+from django.core.validators import (
+  FileExtensionValidator,
+  MaxValueValidator,
+  MinLengthValidator,
+  MinValueValidator,
+)
+from django.utils.functional import cached_property
 from django_extensions.db.models import TimeStampedModel
 
-from userprofile.models import UserProfile as Profile
-from organization.models import Organization
-from helpers.problem_data import problem_pdf_storage, problem_directory_pdf
-
-from submission.models import SubmissionSourceAccess
-from .problem_test_data import ProblemTestProfile, \
-  problem_directory_file
-
+from helpers.problem_data import problem_directory_pdf, problem_pdf_storage
 from judger.models import Language
+from organization.models import Organization
+from submission.models import SubmissionSourceAccess
+from userprofile.models import UserProfile as Profile
 
-import logging
+from .problem_test_data import ProblemTestProfile, problem_directory_file
+
 logger = logging.getLogger(__name__)
 
 class Problem(TimeStampedModel):

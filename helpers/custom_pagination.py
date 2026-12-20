@@ -1,10 +1,10 @@
 from django.conf import settings
-from django.utils.functional import cached_property
-from rest_framework import pagination
-from rest_framework.response import Response
 from django.core.paginator import Paginator
 from django.utils.functional import cached_property
+from rest_framework import pagination
 from rest_framework.pagination import PageNumberPagination
+from rest_framework.response import Response
+
 
 class FasterDjangoPaginator(Paginator):
     @cached_property
@@ -52,8 +52,8 @@ class Page100Pagination(pagination.PageNumberPagination):
         })
 
 from django.core.cache import cache
+from django.core.paginator import Page, PageNotAnInteger, Paginator
 from django.utils.functional import cached_property
-from django.core.paginator import Paginator, Page, PageNotAnInteger
 
 
 class CachedPaginator(Paginator):

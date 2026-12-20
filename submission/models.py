@@ -9,10 +9,10 @@ from django.utils import timezone
 from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
 
-from userprofile.models import UserProfile
 from judger.judgeapi import abort_submission, judge_submission
 from judger.models.runtime import Language
 from judger.utils.unicode import utf8bytes
+from userprofile.models import UserProfile
 
 __all__ = ['SUBMISSION_RESULT', 'Submission', 'SubmissionSource', 'SubmissionTestCase']
 

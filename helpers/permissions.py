@@ -2,6 +2,7 @@ from rest_framework import status
 from rest_framework.exceptions import APIException
 from rest_framework.permissions import BasePermission
 
+
 class AuthenticatedForbidden(APIException):
     status_code = status.HTTP_403_FORBIDDEN
     default_detail = "You need to logout to perform this action"

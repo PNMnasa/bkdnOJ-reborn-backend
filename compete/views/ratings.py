@@ -1,23 +1,34 @@
-from django.shortcuts import get_object_or_404
-from django.http import Http404, HttpResponseBadRequest
 from django.conf import settings
-from django.db.models import Case, Count, F, FloatField, IntegerField, Max, Min, Q, Sum, Value, When
-from django.db import connection, transaction, IntegrityError
-from django.utils.functional import cached_property
+from django.core.exceptions import PermissionDenied, ValidationError, ViewDoesNotExist
+from django.db import IntegrityError, connection, transaction
+from django.db.models import (
+    Case,
+    Count,
+    F,
+    FloatField,
+    IntegerField,
+    Max,
+    Min,
+    Q,
+    Sum,
+    Value,
+    When,
+)
+from django.http import Http404, HttpResponseBadRequest
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from django.utils.functional import cached_property
 from django.utils.translation import gettext_lazy as _
-from django.core.exceptions import PermissionDenied, ViewDoesNotExist, ValidationError
-
-from rest_framework import views, permissions, generics, status
-from rest_framework.response import Response
+from rest_framework import generics, permissions, status, views
 from rest_framework.decorators import api_view
+from rest_framework.response import Response
 from rest_framework.serializers import DateTimeField, Serializer
 
-from userprofile.models import UserProfile as Profile
-from compete.serializers import *
-from compete.models import *
 from compete.exceptions import *
+from compete.models import *
 from compete.ratings import rate_contest
+from compete.serializers import *
+from userprofile.models import UserProfile as Profile
 
 __all__ = [
   'get_ranks_view',
@@ -27,7 +38,8 @@ __all__ = [
   'ProfileRatingListView',
 ]
 
-from compete.ratings import RATING_VALUES, RATING_LEVELS, RATING_CLASS
+from compete.ratings import RATING_CLASS, RATING_LEVELS, RATING_VALUES
+
 _values = [0] + RATING_VALUES
 RANKS = [ {'rank': RATING_LEVELS[i], 'rating_floor': _values[i], 'rank_class': RATING_CLASS[i] }
             for i in range(len(RATING_LEVELS)) ]

@@ -1,23 +1,28 @@
 from functools import cached_property
-from django.http import Http404
-from django.core.exceptions import PermissionDenied, ViewDoesNotExist, ValidationError
+
 from django.conf import settings
-
-from django.utils.translation import gettext_lazy as _
-
-from django.shortcuts import render, get_object_or_404
+from django.core.exceptions import PermissionDenied, ValidationError, ViewDoesNotExist
 from django.db.models import Q
-from rest_framework import views, generics, status, permissions
+from django.http import Http404
+from django.shortcuts import get_object_or_404, render
+from django.utils.translation import gettext_lazy as _
+from rest_framework import generics, permissions, status, views
 from rest_framework.response import Response
 
-from .serializers import SubmissionSerializer, SubmissionTestCaseDetailSerializer, \
-    SubmissionDetailSerializer, SubmissionResultSerializer, SubmissionBasicSerializer
-from .models import Submission, SubmissionTestCase
-from problem.models import Problem
 from compete.models import Contest, ContestParticipation
 from organization.models import Organization
-
+from problem.models import Problem
 from submission.tasks import mass_rejudge
+
+from .models import Submission, SubmissionTestCase
+from .serializers import (
+    SubmissionBasicSerializer,
+    SubmissionDetailSerializer,
+    SubmissionResultSerializer,
+    SubmissionSerializer,
+    SubmissionTestCaseDetailSerializer,
+)
+
 
 class SubmissionListView(generics.ListAPIView):
     """

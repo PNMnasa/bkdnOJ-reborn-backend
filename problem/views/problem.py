@@ -1,33 +1,40 @@
-import io, os
+import io
+import os
 from ast import literal_eval
 from zipfile import BadZipfile, ZipFile
 
-from django.shortcuts import get_object_or_404
-
+import django_filters.rest_framework
+from django.conf import settings
 from django.core.exceptions import PermissionDenied
 from django.core.validators import ValidationError
-
+from django.db import IntegrityError, transaction
 from django.http import Http404
-from django.conf import settings
+from django.shortcuts import get_object_or_404
 from django.utils.translation import gettext as _
-from django.db import transaction, IntegrityError
-from rest_framework import views, permissions, generics, viewsets, response, status, filters
+from rest_framework import (
+  filters,
+  generics,
+  permissions,
+  response,
+  status,
+  views,
+  viewsets,
+)
 from rest_framework.decorators import api_view
-from rest_framework.response import Response
 from rest_framework.exceptions import APIException
-import django_filters.rest_framework
-
-from problem.validators import problem_data_zip_validator
-from problem.serializers import ProblemBriefSerializer, ProblemSerializer, \
-  ProblemTestProfileSerializer
-from problem.models import Problem, ProblemTestProfile
-
-from submission.models import Submission
-from submission.serializers import SubmissionSubmitSerializer, \
-  SubmissionBasicSerializer
-from organization.models import Organization
+from rest_framework.response import Response
 
 from helpers.string_process import ustrip
+from organization.models import Organization
+from problem.models import Problem, ProblemTestProfile
+from problem.serializers import (
+  ProblemBriefSerializer,
+  ProblemSerializer,
+  ProblemTestProfileSerializer,
+)
+from problem.validators import problem_data_zip_validator
+from submission.models import Submission
+from submission.serializers import SubmissionBasicSerializer, SubmissionSubmitSerializer
 
 __all__ = [
   'ProblemListView', 'ProblemDetailView',
@@ -35,9 +42,11 @@ __all__ = [
 ]
 
 import logging
+
 logger = logging.getLogger(__name__)
 
-from problem.utils import user_completed_ids, user_attempted_ids
+from problem.utils import user_attempted_ids, user_completed_ids
+
 
 class ProblemListView(generics.ListCreateAPIView):
   """
@@ -189,7 +198,8 @@ class ProblemSubmitView(generics.CreateAPIView):
       status=status.HTTP_200_OK,
     )
 
-from judger.tasks.submission import rejudge_problem_filter, apply_submission_filter
+from judger.tasks.submission import apply_submission_filter, rejudge_problem_filter
+
 
 class ProblemRejudgeView(views.APIView):
   """

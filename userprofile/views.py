@@ -1,14 +1,15 @@
-from django.shortcuts import render, get_object_or_404
 from django.core.exceptions import PermissionDenied
 from django.http import Http404
-
+from django.shortcuts import get_object_or_404, render
 from rest_framework import generics, mixins, permissions, status
-from rest_framework.response import Response
 from rest_framework.decorators import api_view
+from rest_framework.response import Response
 
 from organization.models import Organization
+
 from .models import UserProfile
-from .serializers import UserProfileSerializer, UserProfileBasicSerializer
+from .serializers import UserProfileBasicSerializer, UserProfileSerializer
+
 
 class UserProfileDetail(generics.RetrieveUpdateAPIView):
     """
@@ -97,6 +98,7 @@ class SelfProfileDetail(generics.RetrieveUpdateAPIView):
 
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+
 
 @api_view(['POST'])
 def change_password(request):

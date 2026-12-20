@@ -1,8 +1,9 @@
 from django.contrib import admin
 from django.urls import reverse
-from django.utils.safestring import mark_safe    
+from django.utils.safestring import mark_safe
 
-from problem.models import Problem, ProblemTestProfile, TestCase, LanguageLimit
+from problem.models import LanguageLimit, Problem, ProblemTestProfile, TestCase
+
 
 class ProblemAdmin(admin.ModelAdmin):
     list_display = ('shortname', 'title', 'is_public', 'points', 'submission_visibility_mode', 'test_profile_link')
@@ -24,6 +25,7 @@ class ProblemTestProfileAdmin(admin.ModelAdmin):
 admin.site.register(ProblemTestProfile, ProblemTestProfileAdmin)
 
 from django.contrib.admin import SimpleListFilter
+
 
 class ProblemFilter(SimpleListFilter):
     title = 'problem' 

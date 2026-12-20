@@ -1,31 +1,35 @@
 from functools import lru_cache
 
-from django.utils.timezone import timedelta
-from django.core.exceptions import ValidationError
-from django.core.validators import MaxValueValidator, MinValueValidator, \
-    RegexValidator, MinLengthValidator
-
 from django.core.cache import cache
+from django.core.exceptions import ValidationError
+from django.core.validators import (
+    MaxValueValidator,
+    MinLengthValidator,
+    MinValueValidator,
+    RegexValidator,
+)
 from django.db import models, transaction
 from django.db.models import CASCADE, SET_NULL, Q
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.functional import cached_property
-from django.utils.translation import gettext, gettext_lazy as _
+from django.utils.timezone import timedelta
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 from jsonfield import JSONField
 
-from helpers.custom_pagination import Page10Pagination
-
-from problem.models import Problem
-from organization.models import Organization
-from userprofile.models import UserProfile as Profile
-from submission.models import Submission
-from compete.ratings import rate_contest
 from compete import contest_format
+from compete.ratings import rate_contest
+from helpers.custom_pagination import Page10Pagination
+from organization.models import Organization
+from problem.models import Problem
+from submission.models import Submission
+from userprofile.models import UserProfile as Profile
 
 __all__ = ['Contest', 'ContestTag']
 
 from .rating import Rating
+
 
 class MinValueOrNoneValidator(MinValueValidator):
     def compare(self, a, b):

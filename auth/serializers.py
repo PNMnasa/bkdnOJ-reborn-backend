@@ -1,16 +1,21 @@
 from string import ascii_lowercase, digits
+
 ALLOWED_CHARSET = set('' + ascii_lowercase + digits + '-_')
 
 from django.conf import settings
-from django.core.exceptions import ValidationError
-from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+
 User = get_user_model()
 
 from rest_framework import serializers
 from rest_framework.validators import UniqueValidator
+from rest_framework_simplejwt.serializers import (
+    TokenObtainPairSerializer,
+    TokenVerifySerializer,
+)
 
-from rest_framework_simplejwt.serializers import TokenObtainPairSerializer, TokenVerifySerializer
 
 class MyTokenObtainPairSerializer(TokenObtainPairSerializer):
     def validate(self, attrs):
@@ -90,6 +95,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 from django.contrib.auth.models import Group, User
 from rest_framework import serializers
+
 
 class UserSerializer(serializers.ModelSerializer):
     class Meta:

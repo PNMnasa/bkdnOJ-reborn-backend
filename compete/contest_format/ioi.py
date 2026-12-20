@@ -1,9 +1,12 @@
 from django.db import connection
-from django.utils.translation import gettext as _, gettext_lazy
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy
+
+from helpers.timezone import from_database_time
 
 from .legacy_ioi import LegacyIOIContestFormat
 from .registry import register_contest_format
-from helpers.timezone import from_database_time
+
 
 @register_contest_format('ioi16')
 class IOIContestFormat(LegacyIOIContestFormat):

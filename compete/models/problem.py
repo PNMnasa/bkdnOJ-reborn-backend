@@ -1,11 +1,11 @@
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
-
 from django.db import models
 from django.db.models import CASCADE
 from django.utils import timezone
 from django.utils.functional import cached_property
-from django.utils.translation import gettext, gettext_lazy as _
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 
 from problem.models import Problem
 

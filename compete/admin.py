@@ -1,6 +1,9 @@
 from django.contrib import admin
+
 from helpers.models import AllFieldModelAdmin
+
 from .models import *
+
 
 class ContestAdmin(AllFieldModelAdmin):
     pass

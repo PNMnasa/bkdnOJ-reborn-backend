@@ -1,12 +1,13 @@
+import logging
+import os
+import shutil
+
 from django.db.models.signals import post_save, pre_delete
 from django.dispatch import receiver
 
-import shutil
-import os
-import logging
 logger = logging.getLogger(__name__)
 
-from compete.models import Contest, ContestProblem, ContestParticipation
+from compete.models import Contest, ContestParticipation, ContestProblem
 
 # @receiver(post_save, sender=Problem)
 # def create_profile(sender, instance, created, **kwargs):

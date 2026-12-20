@@ -1,16 +1,19 @@
 from django.conf import settings
+
 VALID_IN_EXT = settings.BKDNOJ_PROBLEM_DATA_IN_FILE_EXT 
 VALID_ANS_EXT = settings.BKDNOJ_PROBLEM_DATA_ANS_FILE_EXT 
 
-from django.utils.deconstruct import deconstructible
-from django.template.defaultfilters import filesizeformat
-from django.core.validators import ValidationError
+import logging
 from zipfile import BadZipFile, ZipFile
 
-import logging
+from django.core.validators import ValidationError
+from django.template.defaultfilters import filesizeformat
+from django.utils.deconstruct import deconstructible
+
 logger = logging.getLogger(__name__)
 
 import os
+
 
 @deconstructible
 class ProblemDataZipFileValidator(object):

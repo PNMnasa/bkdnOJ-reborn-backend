@@ -1,14 +1,16 @@
+import logging
+import os
+import shutil
+
 from django.db.models.signals import post_save, pre_delete
 from django.dispatch import receiver
 
-import shutil
-import os
-import logging
 logger = logging.getLogger(__name__)
 
-from problem.models import Problem, ProblemTestProfile, TestCase
-from judger.models import Language
 from helpers.problem_data import ProblemDataCompiler
+from judger.models import Language
+from problem.models import Problem, ProblemTestProfile, TestCase
+
 
 @receiver(post_save, sender=Problem)
 def create_profile(sender, instance, created, **kwargs):

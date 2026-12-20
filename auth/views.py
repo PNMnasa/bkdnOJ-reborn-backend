@@ -1,29 +1,32 @@
-from django.utils.crypto import get_random_string
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.db import transaction
+from django.utils.crypto import get_random_string
 
-from userprofile.models import UserProfile
 from organization.models import Organization
+from userprofile.models import UserProfile
+
 User = get_user_model()
 
 from django.core.exceptions import PermissionDenied
-
 from rest_framework import generics, status, views
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework.validators import ValidationError
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenVerifyView
-from rest_framework_simplejwt.serializers import TokenVerifySerializer
 from rest_framework_simplejwt.exceptions import InvalidToken, TokenError
+from rest_framework_simplejwt.serializers import TokenVerifySerializer
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenVerifyView
+
+from helpers.permissions import IsNotAuthenticated
 
 from .serializers import MyTokenObtainPairSerializer, RegisterSerializer
-from helpers.permissions import IsNotAuthenticated
+
 
 class MyTokenObtainPairView(TokenObtainPairView):
     serializer_class = MyTokenObtainPairSerializer
 
 from rest_framework_simplejwt.tokens import AccessToken
+
 from .serializers import UserDetailSerializer
 
 """
@@ -95,12 +98,13 @@ class SignOutView(views.APIView):
         return Response(status=status.HTTP_204_NO_CONTENT);
 
 
-from django.http import HttpResponse, HttpResponseNotFound
 import django_filters
-from rest_framework import permissions, generics, filters
+from django.http import HttpResponse, HttpResponseNotFound
+from rest_framework import filters, generics, permissions
 
-from .serializers import UserSerializer, UserDetailSerializer, GroupSerializer
 from helpers.custom_pagination import Page50Pagination
+
+from .serializers import GroupSerializer, UserDetailSerializer, UserSerializer
 
 """
     List all users in the system. Only staff above can access.
@@ -209,7 +213,8 @@ class ActOnUsersView(views.APIView):
 
         return Response(None, status=status.HTTP_204_NO_CONTENT)
 
-import io, csv
+import csv
+import io
 
 file_format = {
     'user_attributes': {
@@ -381,9 +386,9 @@ class GroupDetail(generics.RetrieveUpdateDestroyAPIView):
     serializer_class = GroupSerializer
     permission_classes = [permissions.IsAdminUser]
 
+from django.http import JsonResponse
 from django.middleware.csrf import get_token
 from django.views.decorators.csrf import ensure_csrf_cookie
-from django.http import JsonResponse
 
 """
     Get CSRF. Unused

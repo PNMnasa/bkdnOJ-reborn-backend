@@ -2,16 +2,13 @@ from django.contrib.auth.models import Group
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
 
-from auth.serializers import UserMoreDetailSerializer
-
-from auth.serializers import UserSerializer
-from organization.serializers import *
-from .models import UserProfile
-
-from judger.restful.serializers import LanguageBasicSerializer
-
+from auth.serializers import UserMoreDetailSerializer, UserSerializer
 from compete.ratings import rating_class, rating_level, rating_name
+from judger.restful.serializers import LanguageBasicSerializer
 from organization.models import Organization
+from organization.serializers import *
+
+from .models import UserProfile
 
 
 class UserProfileBaseSerializer(serializers.ModelSerializer):

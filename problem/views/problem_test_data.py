@@ -1,31 +1,29 @@
+import logging
+
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import get_object_or_404
-from django.views.decorators.csrf import csrf_exempt
 from django.urls import reverse
 from django.utils.html import escape, format_html
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
-from django.core.exceptions import PermissionDenied, ValidationError
-
-from rest_framework import views, permissions, generics, viewsets, response, status
+from django.views.decorators.csrf import csrf_exempt
+from rest_framework import generics, permissions, response, status, views, viewsets
 from rest_framework.decorators import api_view, parser_classes
 from rest_framework.parsers import MultiPartParser
 
-from problem.serializers import ProblemSerializer, ProblemTestProfileSerializer
-from problem.models import Problem, ProblemTestProfile
-
-from submission.models import Submission
-from submission.serializers import SubmissionSubmitSerializer, \
-    SubmissionBasicSerializer
-
 from helpers.problem_data import problem_pdf_storage
-from judger.utils.unicode import utf8text
 from judger.highlight_code import highlight_code
+from judger.utils.unicode import utf8text
+from problem.models import Problem, ProblemTestProfile
+from problem.serializers import ProblemSerializer, ProblemTestProfileSerializer
+from submission.models import Submission
+from submission.serializers import SubmissionBasicSerializer, SubmissionSubmitSerializer
 
-import logging
 logger = logging.getLogger(__name__)
 
 import json
 from zipfile import BadZipFile
+
 
 class ProblemTestProfileListView(generics.ListAPIView):
     """
@@ -125,11 +123,14 @@ class ProblemTestProfileDetailView(generics.RetrieveUpdateAPIView):
         )
 
 
+import os
+
+from django.conf import settings
 from django.http import Http404, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
+
 from problem.models import problem_data_storage
-import os
-from django.conf import settings
+
 
 def add_file_response(request, response, url_path, file_path, file_object=None):
     if url_path is not None and request.META.get('SERVER_SOFTWARE', '').startswith('nginx/'):

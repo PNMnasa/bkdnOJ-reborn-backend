@@ -1,35 +1,48 @@
-from django.shortcuts import get_object_or_404
-from django.http import Http404, HttpResponseBadRequest
-from django.conf import settings
-from django.db.models import Case, Count, F, FloatField, IntegerField, Max, Min, Q, Sum, Value, When
-from django.db import IntegrityError
-from django.utils.functional import cached_property
-from django.utils import timezone
-from django.utils.translation import gettext_lazy as _
-from django.core.exceptions import PermissionDenied, ViewDoesNotExist, ValidationError
+import logging
+from operator import attrgetter, itemgetter
 
 import django_filters
-
-from rest_framework import views, permissions, generics, status, filters
-from rest_framework.response import Response
+from django.conf import settings
+from django.core.exceptions import PermissionDenied, ValidationError, ViewDoesNotExist
+from django.db import IntegrityError
+from django.db.models import (
+    Case,
+    Count,
+    F,
+    FloatField,
+    IntegerField,
+    Max,
+    Min,
+    Q,
+    Sum,
+    Value,
+    When,
+)
+from django.http import Http404, HttpResponseBadRequest
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from django.utils.functional import cached_property
+from django.utils.translation import gettext_lazy as _
+from rest_framework import filters, generics, permissions, status, views
 from rest_framework.decorators import api_view
-from rest_framework.serializers import DateTimeField
-from rest_framework.serializers import Serializer
+from rest_framework.response import Response
+from rest_framework.serializers import DateTimeField, Serializer
 
-from operator import attrgetter, itemgetter
+from compete.exceptions import *
+from compete.models import (
+    Contest,
+    ContestParticipation,
+    ContestProblem,
+    ContestSubmission,
+    Rating,
+)
+from compete.serializers import *
+from helpers.custom_pagination import Page10Pagination, Page100Pagination
 from organization.models import Organization
 from organization.serializers import OrganizationBasicSerializer
-
 from problem.serializers import ProblemSerializer
 from userprofile.models import UserProfile as Profile
 
-from compete.serializers import *
-from compete.models import Contest, ContestProblem, ContestSubmission, ContestParticipation, Rating
-from compete.exceptions import *
-
-from helpers.custom_pagination import Page100Pagination, Page10Pagination
-
-import logging
 logger = logging.getLogger(__name__)
 
 __all__ = [
@@ -38,9 +51,10 @@ __all__ = [
 
 # from collections import defaultdict, namedtuple
 from django.core.cache import cache
-
 from django.utils import timezone
+
 from judger.utils.ranker import ranker
+
 
 @api_view(['GET'])
 def contest_standing_view(request, key):

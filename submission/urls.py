@@ -1,10 +1,14 @@
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.urlpatterns import format_suffix_patterns
 
-from .views import SubmissionListView, SubmissionDetailView, \
-    SubmissionResultView, SubmissionResultTestCaseView, \
-    SubmissionRejudgeView
+from .views import (
+    SubmissionDetailView,
+    SubmissionListView,
+    SubmissionRejudgeView,
+    SubmissionResultTestCaseView,
+    SubmissionResultView,
+)
 
 urlpatterns = [
     path('submission/',

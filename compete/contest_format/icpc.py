@@ -7,13 +7,15 @@ from django.template.defaultfilters import floatformat
 from django.urls import reverse
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
-from django.utils.translation import gettext as _, gettext_lazy
+from django.utils.translation import gettext as _
 from django.utils.translation import gettext as ungettext
+from django.utils.translation import gettext_lazy
+
+from helpers.timedelta import nice_repr
+from helpers.timezone import from_database_time
 
 from .default import DefaultContestFormat
 from .registry import register_contest_format
-from helpers.timezone import from_database_time
-from helpers.timedelta import nice_repr
 
 
 @register_contest_format('icpc')

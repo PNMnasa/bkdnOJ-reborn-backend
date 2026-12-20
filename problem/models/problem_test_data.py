@@ -1,34 +1,36 @@
 import errno
-from django.core.validators import FileExtensionValidator
-from django.core.exceptions import ValidationError
-from django.db import models, IntegrityError, transaction
-from django.utils.translation import gettext_lazy as _
-from django.contrib.auth import get_user_model
+
 from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
+from django.core.validators import FileExtensionValidator
+from django.db import IntegrityError, models, transaction
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
+
 User = get_user_model()
 
-from django.utils.functional import cached_property
-from django.core.validators import MinValueValidator, MaxValueValidator
-from django.core.files.base import ContentFile
-
-from django_extensions.db.models import TimeStampedModel
-
-from natsort import natsorted, ns
-
-from organization.models import Organization
-from helpers.problem_data import problem_directory_pdf
-from submission.models import SubmissionSourceAccess
-from judger.models import Language
-
-from problem.validators import problem_data_zip_validator
-
-from helpers.problem_data import ProblemDataCompiler, \
-  problem_data_storage, problem_pdf_storage
-
+import logging
 import shutil
 import zipfile
-import logging
+
+from django.core.files.base import ContentFile
+from django.core.validators import MaxValueValidator, MinValueValidator
+from django.utils.functional import cached_property
+from django_extensions.db.models import TimeStampedModel
+from natsort import natsorted, ns
+
+from helpers.problem_data import (
+  ProblemDataCompiler,
+  problem_data_storage,
+  problem_directory_pdf,
+  problem_pdf_storage,
+)
+from judger.models import Language
+from organization.models import Organization
+from problem.validators import problem_data_zip_validator
+from submission.models import SubmissionSourceAccess
+
 logger = logging.getLogger(__name__)
 
 CHECKERS = (
@@ -46,8 +48,10 @@ CHECKERS = (
   ('interactive-CPP17', _("Interactive checker (C++17)")),
 )
 
-from zipfile import BadZipfile, ZipFile
 import os
+from zipfile import BadZipfile, ZipFile
+
+
 def _problem_directory_file(shortname, filename):
   return os.path.join(shortname, os.path.basename(filename))
 

@@ -1,11 +1,13 @@
+from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
 from django.core.cache import cache
-from django.contrib.auth import get_user_model
+
 User = get_user_model()
 
 from rest_framework import serializers
 
-from auth.serializers import UserSerializer, UserDetailSerializer
+from auth.serializers import UserDetailSerializer, UserSerializer
+
 from .models import Organization
 
 __all__ = [
@@ -103,8 +105,10 @@ class OrganizationSerializer(OrganizationBasicSerializer):
         #     'suborg_count': {'read_only': True},
         # }
 
-from userprofile.models import UserProfile
 from django.core.exceptions import ValidationError
+
+from userprofile.models import UserProfile
+
 
 class OrganizationDetailSerializer(OrganizationSerializer):
     admins = serializers.SerializerMethodField()

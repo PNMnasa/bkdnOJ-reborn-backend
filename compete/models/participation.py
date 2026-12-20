@@ -1,18 +1,17 @@
-from django.core.exceptions import ValidationError
-
 from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.db.models import CASCADE, SET_NULL, Q
 from django.utils import timezone
 from django.utils.functional import cached_property
-from django.utils.translation import gettext, gettext_lazy as _
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 from jsonfield import JSONField
 
 from helpers.custom_pagination import Page10Pagination
-
 from problem.models import Problem
-from userprofile.models import UserProfile as Profile
 from submission.models import Submission
+from userprofile.models import UserProfile as Profile
 
 from .contest import *
 from .rating import *

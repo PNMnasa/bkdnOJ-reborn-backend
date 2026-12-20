@@ -14,9 +14,9 @@ from uuid import uuid4
 #         # return the whole path to the file
 #         return os.path.join(path, filename)
 #     return wrapper
-
 # https://stackoverflow.com/questions/25767787/django-cannot-create-migrations-for-imagefield-with-dynamic-upload-to-value
 from django.utils.deconstruct import deconstructible
+
 
 @deconstructible
 class PathAndRename(object):
@@ -37,6 +37,7 @@ class PathAndRename(object):
         return os.path.join(self.path, filename)
 
 import os
+
 DEFAULT_IMAGE_URL = 'default.png'
 
 DEFAULT_AVATAR_DIR = 'avatar/'

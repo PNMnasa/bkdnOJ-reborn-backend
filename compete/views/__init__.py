@@ -1,2 +1,2 @@
-from .ratings import *
 from .contests import *
+from .ratings import *

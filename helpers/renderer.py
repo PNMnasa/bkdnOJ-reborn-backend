@@ -1,5 +1,6 @@
 from rest_framework.renderers import BrowsableAPIRenderer
 
+
 class BrowsableAPIRendererWithoutForms(BrowsableAPIRenderer):
     """Renders the browsable api, but excludes the forms."""
 

@@ -1,15 +1,25 @@
 from django.urls import path
-from auth.views import RegisterView
 from rest_framework_simplejwt.views import (
     # TokenObtainPairView,
     TokenRefreshView,
     # TokenVerifyView,
 )
-from .views import MyTokenObtainPairView, MyTokenVerifyView, SignOutView, \
-    UserList, UserDetail, GroupList, GroupDetail, get_csrf, WhoAmI, \
-    generate_user_from_file, reset_password
 
-from auth.views import ActOnUsersView
+from auth.views import ActOnUsersView, RegisterView
+
+from .views import (
+    GroupDetail,
+    GroupList,
+    MyTokenObtainPairView,
+    MyTokenVerifyView,
+    SignOutView,
+    UserDetail,
+    UserList,
+    WhoAmI,
+    generate_user_from_file,
+    get_csrf,
+    reset_password,
+)
 
 urlpatterns = [
     # path('csrf/', get_csrf, name='get-csrf'),

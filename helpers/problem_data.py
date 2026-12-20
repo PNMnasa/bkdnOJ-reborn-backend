@@ -1,16 +1,16 @@
 import json
+import logging
 import os
 import re
 
 import yaml
-from django.core.exceptions import ValidationError
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.core.files.base import ContentFile
 from django.core.files.storage import FileSystemStorage
 from django.urls import reverse
 from django.utils.translation import gettext as _
 
-import logging
 logger = logging.getLogger(__name__)
 
 if os.altsep:

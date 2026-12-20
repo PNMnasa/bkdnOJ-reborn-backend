@@ -1,6 +1,7 @@
 from django.db.models import QuerySet
 from treebeard.mp_tree import MP_Node
 
+
 ## https://stackoverflow.com/a/70214381
 def get_cached_trees(queryset: QuerySet) -> list:
     """Return top-most pages / roots.

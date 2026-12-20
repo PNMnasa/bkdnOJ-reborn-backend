@@ -1,7 +1,9 @@
-from django.urls import reverse
-from django.utils.safestring import mark_safe    
 from django.contrib import admin
+from django.urls import reverse
+from django.utils.safestring import mark_safe
+
 from submission.models import Submission, SubmissionSource, SubmissionTestCase
+
 
 class SubmissionAdmin(admin.ModelAdmin):
     list_display = ('id', 'user', 'problem', 'language', 'time', 'memory', 'status', 'result', 'source_link')

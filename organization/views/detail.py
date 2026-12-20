@@ -1,20 +1,21 @@
-from django.http import Http404
-from django.shortcuts import get_object_or_404
-from django.db import transaction, IntegrityError
-from django.utils.functional import cached_property
-from django.shortcuts import render, get_object_or_404
+import django_filters
 from django.core.exceptions import PermissionDenied
+from django.db import IntegrityError, transaction
+from django.http import Http404
+from django.shortcuts import get_object_or_404, render
+from django.utils.functional import cached_property
 from pyparsing import Or
-from rest_framework import views, permissions, generics, status, filters
+from rest_framework import filters, generics, permissions, status, views
 from rest_framework.response import Response
 
+from organization.exceptions import OrganizationTooDeepError
+from organization.models import Organization
+from organization.serializers import (
+    OrganizationDetailSerializer,
+    OrganizationSerializer,
+)
 from userprofile.models import UserProfile as Profile
 from userprofile.serializers import UserProfileBasicSerializer
-from organization.exceptions import OrganizationTooDeepError
-from organization.serializers import OrganizationSerializer, OrganizationDetailSerializer
-from organization.models import Organization
-
-import django_filters
 
 __all__ = [
     'OrganizationDetailView',

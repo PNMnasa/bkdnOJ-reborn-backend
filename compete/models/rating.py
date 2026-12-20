@@ -1,7 +1,7 @@
 from django.db import models
-from django.db.models import CASCADE 
-from django.utils.translation import gettext, gettext_lazy as _
-
+from django.db.models import CASCADE
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 
 from userprofile.models import UserProfile as Profile
 

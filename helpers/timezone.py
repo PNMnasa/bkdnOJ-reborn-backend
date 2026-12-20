@@ -1,8 +1,9 @@
-from django.utils.timezone import make_aware
-from django.db import connection
-
 from datetime import datetime
+
 from dateutil import tz
+from django.db import connection
+from django.utils.timezone import make_aware
+
 
 def from_database_time(datetime):
     # https://docs.djangoproject.com/en/4.0/topics/i18n/timezones/

@@ -1,6 +1,6 @@
+from .action import *
 from .detail import *
 from .list import *
-from .action import *
 
 __all__ = [
     'OrganizationListView', 'OrganizationDetailView',

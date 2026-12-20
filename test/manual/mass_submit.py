@@ -40,11 +40,12 @@ def authenticate_users(start=0, end=9999):
             #tokens.append(None)
 
 SUBMIT_BASEURL = HOST + f"/contest/{TEST_CONTEST}/problem/"
-import threading
-import time
-import random
 import json
 import os
+import random
+import threading
+import time
+
 
 def random_problem():
     l = len(TEST_PROBLEM)

@@ -1,7 +1,7 @@
 from functools import lru_cache as cache
 
-from django.contrib.auth.models import Group
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group
 from django.utils import timezone
 
 User = get_user_model()
@@ -9,20 +9,26 @@ User = get_user_model()
 from rest_framework import serializers
 from rest_framework.serializers import ValidationError
 
-from auth.serializers import UserSerializer, UserDetailSerializer
-
-from userprofile.serializers import UserProfileWithRoleSerializer
-from userprofile.models import UserProfile as Profile
-
-from organization.models import Organization
-from organization.serializers import OrganizationSerializer, OrganizationIdentitySerializer
-
-from problem.models import Problem
-from problem.serializers import ProblemInContestSerializer, ProblemBasicSerializer
-from submission.serializers import SubmissionSerializer, SubmissionDetailSerializer
-from .models import Contest, ContestProblem, ContestSubmission, ContestParticipation, Rating
-
+from auth.serializers import UserDetailSerializer, UserSerializer
 from compete.utils import contest_registered_ids
+from organization.models import Organization
+from organization.serializers import (
+    OrganizationIdentitySerializer,
+    OrganizationSerializer,
+)
+from problem.models import Problem
+from problem.serializers import ProblemBasicSerializer, ProblemInContestSerializer
+from submission.serializers import SubmissionDetailSerializer, SubmissionSerializer
+from userprofile.models import UserProfile as Profile
+from userprofile.serializers import UserProfileWithRoleSerializer
+
+from .models import (
+    Contest,
+    ContestParticipation,
+    ContestProblem,
+    ContestSubmission,
+    Rating,
+)
 
 __all__ = [
     'ContestSerializer',
@@ -428,6 +434,7 @@ class ContestDetailAdminSerializer(ContestBriefSerializer):
 
 from django.utils.functional import cached_property
 
+
 class ContestSubmissionSerializer(serializers.ModelSerializer):
     id = serializers.ReadOnlyField(source='submission.id')
     date = serializers.ReadOnlyField(source='submission.date')
@@ -488,6 +495,7 @@ class ContestSubmissionSerializer(serializers.ModelSerializer):
         ]
 
 import json
+
 
 class ContestStandingFrozenSerializer(serializers.ModelSerializer):
     #user = ProfileSerializer(required=False)

@@ -2,15 +2,18 @@ from django.core.cache import cache
 from django.db.models import Case, Count, ExpressionWrapper, F, Max, When
 from django.db.models.fields import FloatField
 from django.utils import timezone
-from django.utils.translation import gettext as _, gettext_noop
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_noop
 
-from userprofile.models import UserProfile
 from problem.models import Problem
 from submission.models import Submission
+from userprofile.models import UserProfile
 
 CACHE_DURATION = 86400
 
 from organization.serializers import OrganizationBasicSerializer
+
+
 def __build_tree(org, ids_set):
   dat = OrganizationBasicSerializer(org).data
   dat['sub_orgs'] = []

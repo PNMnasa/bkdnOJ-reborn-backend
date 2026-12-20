@@ -1,15 +1,17 @@
+from django.contrib.auth import get_user_model
 from rest_framework import serializers
 from rest_framework.exceptions import ValidationError
-from django.contrib.auth import get_user_model
+
 User = get_user_model()
+
+import logging
 
 from organization.models import Organization
 from organization.serializers import OrganizationSerializer
-
 from userprofile.models import UserProfile
+
 from .models import Problem, ProblemTestProfile, TestCase
 
-import logging
 logger = logging.getLogger(__name__)
 
 class ProblemBasicSerializer(serializers.ModelSerializer):
@@ -65,6 +67,8 @@ class ProblemBriefSerializer(serializers.ModelSerializer):
 # this for 30+ mins...
 # F*** it, lets redefine it for now.
 from judger.models import Language
+
+
 class LanguageBasicSerializer(serializers.ModelSerializer):
     class Meta:
         model = Language
@@ -86,6 +90,7 @@ class LanguageBasicSerializer(serializers.ModelSerializer):
             return super().to_internal_value(data)
 
 from auth.serializers import UserDetailSerializer
+
 
 class ProblemSerializer(serializers.HyperlinkedModelSerializer):
     authors = serializers.SerializerMethodField()

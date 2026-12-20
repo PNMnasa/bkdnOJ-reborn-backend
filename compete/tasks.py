@@ -1,3 +1,5 @@
+import logging
+
 from celery import shared_task
 from django.conf import settings
 from django.contrib.auth.models import User
@@ -6,10 +8,8 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from compete.models import Contest
-
 from judger.utils.celery import Progress
 
-import logging
 logger = logging.getLogger('judger.tasks')
 
 __all__ = ('recompute_standing')

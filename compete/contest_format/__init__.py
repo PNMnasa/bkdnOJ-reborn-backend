@@ -1,5 +1,6 @@
 from .icpc import ICPCContestFormat
 from .legacy_ioi import LegacyIOIContestFormat
+
 # from .default import DefaultContestFormat
 # from .ioi import IOIContestFormat
 from .registry import choices, formats

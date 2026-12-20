@@ -1,31 +1,28 @@
 from functools import lru_cache
-
 from queue import Queue
+
 from django.conf import settings
-from django.core.exceptions import ValidationError
+from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.core.exceptions import ValidationError
 from django.db import models, transaction
 from django.db.models import Q
 from django.urls import reverse
-from django.utils.translation import gettext_lazy as _
-from django.utils.functional import cached_property
 from django.utils import timezone
+from django.utils.functional import cached_property
+from django.utils.translation import gettext_lazy as _
 from django_extensions.db.models import TimeStampedModel
-from django.contrib.auth import get_user_model
+
 User = get_user_model()
 
 from django.core.validators import MinLengthValidator
-
 from treebeard.mp_tree import MP_Node
 
-from .exceptions import OrganizationTooDeepError
-
-from userprofile.models import UserProfile as Profile
+from helpers.fileupload import DEFAULT_ORG_AVATAR_URL, path_and_rename_org_avatar
 from judger.utils.float_compare import float_compare_equal
+from userprofile.models import UserProfile as Profile
 
-from helpers.fileupload import \
-  path_and_rename_org_avatar, DEFAULT_ORG_AVATAR_URL
-
+from .exceptions import OrganizationTooDeepError
 
 ORGANIZATION_CACHE_DURATION = 86400
 

@@ -9,6 +9,7 @@ app = Celery('bkdnoj')
 #from django.conf import settings  # noqa: E402, I202, django must be imported here
 #settings.configure()
 import os
+
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'bkdnoj.settings')
 
 app.config_from_object('django.conf:settings', namespace='CELERY')
